@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabriel Marinho</title>
+    <meta name="description" content="Portfólio de Gabriel Marinho — Cientista da Computação, Machine Learning." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============================================================
+         LABORATÓRIO DE CAMPO + LIQUID GLASS
+         Papel/tinta/serifada intactos no conteúdo.
+         Vidro só no "chrome" que flutua: switch PT/EN e contatos.
+         Aurora quente atrás do header pro vidro ter o que refratar.
+         ============================================================ */
+      :root {
+        --paper:    #eae1ce;
+        --card:     #f1ead9;
+        --ink:      #2e2a22;
+        --ink-2:    rgba(46, 42, 34, .72);
+        --ink-3:    rgba(46, 42, 34, .48);
+        --line:     rgba(46, 42, 34, .15);
+        --pencil:   #a8503c;
+        --pencil-soft: rgba(168, 80, 60, .22);
+        --graphite: #6b6459;
+
+        --display: "Fraunces", Georgia, serif;
+        --serif: "Newsreader", Georgia, "Times New Roman", serif;
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+        /* grão sutil pra "sujar" o vidro e não virar SaaS estéril */
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html { background: var(--paper); }
+      body {
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 18px;
+        line-height: 1.66;
+        position: relative;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page { max-width: 660px; margin: 0 auto; padding: 5rem 1.5rem 6rem; position: relative; z-index: 1; }
+
+      /* ---------- Aurora quente (só tons manila/pencil, nada de azul Apple) ---------- */
+      .aurora {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background:
+          radial-gradient(40% 28% at 24% 12%, rgba(168, 80, 60, .30), transparent 70%),
+          radial-gradient(36% 26% at 80% 8%,  rgba(201, 158, 74, .32), transparent 72%),
+          radial-gradient(52% 34% at 52% 2%,  rgba(168, 80, 60, .14), transparent 70%);
+        filter: blur(4px);
+      }
+
+      a { color: var(--pencil); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+      a:hover { text-decoration: none; }
+
+      .hl { background: linear-gradient(transparent 60%, var(--pencil-soft) 0); padding: 0 .04em; }
+
+      /* ---------- Superfície de vidro reutilizável ---------- */
+      .glass {
+        position: relative;
+        background: linear-gradient(180deg, rgba(255, 251, 242, .55), rgba(241, 234, 217, .40));
+        -webkit-backdrop-filter: blur(14px) saturate(1.5);
+        backdrop-filter: blur(14px) saturate(1.5);
+        border: 1px solid rgba(255, 255, 255, .5);
+        box-shadow:
+          0 8px 22px -10px rgba(46, 42, 34, .40),
+          inset 0 1px 0 rgba(255, 255, 255, .65),
+          inset 0 -8px 14px -10px rgba(46, 42, 34, .18);
+      }
+      .glass::after {
+        content: ""; position: absolute; inset: 0; border-radius: inherit;
+        pointer-events: none;
+        background-image: var(--grain);
+        opacity: .05; mix-blend-mode: overlay;
+      }
+
+      /* ---------- Cabeçalho ---------- */
+      header { text-align: center; margin-bottom: 3.5rem; }
+      /* Avatar como moeda girando: dois lados (cara/coroa) em 3D */
+      .avatar-scene {
+        width: 132px; height: 132px;
+        margin: 0 auto 1.5rem;
+        perspective: 800px;
+      }
+      .avatar-coin {
+        position: relative;
+        width: 100%; height: 100%;
+        transform-style: preserve-3d;
+        cursor: pointer;
+        transform: rotateY(0deg);
+        transition: transform 2s cubic-bezier(.34, 1.2, .4, 1);
+      }
+      .avatar-face {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        border: 2px solid var(--ink);
+        background: var(--card);
+        border-radius: 47% 53% 51% 49% / 52% 47% 53% 48%;
+        box-shadow: 0 10px 26px -14px rgba(46, 42, 34, .5);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+      }
+      .avatar-back { transform: rotateY(180deg); }
+      @media (prefers-reduced-motion: reduce) {
+        .avatar-coin { animation: none; }
+      }
+      h1 {
+        font-family: var(--display);
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-size: clamp(2.3rem, 7vw, 3rem);
+        line-height: 1.04;
+        letter-spacing: -.015em;
+        margin-bottom: .35rem;
+      }
+      .role { font-style: italic; color: var(--graphite); font-size: 1.1rem; margin-bottom: 1.15rem; }
+
+      /* ---------- Switch PT / EN (segmentado, iOS-like, em vidro) ---------- */
+      .lang-switch {
+        display: inline-flex; align-items: center; gap: .15rem;
+        margin: 0 auto 1.15rem; padding: .28rem;
+        border-radius: 999px;
+        font-family: var(--sans); font-size: .8rem; letter-spacing: .03em;
+      }
+      .lang-switch span { display: none; } /* separador "/" some no visual segmentado */
+      .lang-switch button {
+        font: inherit; color: var(--graphite); cursor: pointer;
+        background: none; border: none; padding: .26rem .8rem;
+        border-radius: 999px; position: relative; z-index: 1;
+        transition: color .22s ease;
+      }
+      .lang-switch button:hover { color: var(--pencil); }
+      .lang-switch button.active {
+        color: var(--ink); font-weight: 600;
+        background: linear-gradient(180deg, rgba(255, 252, 245, .85), rgba(241, 234, 217, .7));
+        box-shadow:
+          0 2px 6px -2px rgba(46, 42, 34, .30),
+          inset 0 1px 0 rgba(255, 255, 255, .8);
+      }
+
+      /* ---------- Contatos (pílulas de vidro) ---------- */
+      .contact {
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+        gap: .6rem; margin-top: 1.4rem;
+        font-family: var(--sans); font-size: .84rem;
+      }
+      .contact a {
+        display: inline-flex; align-items: center; gap: .45em;
+        text-decoration: none; color: var(--ink-2);
+        padding: .42rem .95rem; border-radius: 999px;
+        transition: transform .16s ease, color .22s ease;
+      }
+      .contact a:hover { color: var(--pencil); transform: translateY(-1px); }
+      .contact a:active { transform: translateY(0); }
+      .contact svg { width: 1.05em; height: 1.05em; }
+
+      /* ---------- Sobre ---------- */
+      .about { font-size: 1.12rem; color: var(--ink-2); text-align: center; max-width: 52ch; margin: 0 auto; }
+      .about .hl { color: var(--ink); }
+
+      /* ---------- Seções ---------- */
+      section { margin-top: 3.75rem; }
+      .sec-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: .5rem; margin-bottom: 1.6rem;
+      }
+      .sec-head h2 { font-family: var(--display); font-weight: 600; font-size: 1.45rem; letter-spacing: -.01em; }
+      .sec-head .n { font-family: var(--sans); font-size: .68rem; letter-spacing: .18em; color: var(--ink-3); }
+
+      /* item */
+      .item + .item { margin-top: 1.75rem; }
+      .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+      .item-title { font-family: var(--display); font-weight: 600; font-size: 1.16rem; }
+      a.item-title { text-decoration: none; display: inline-flex; align-items: baseline; gap: .3em; color: var(--ink); }
+      a.item-title:hover { text-decoration: underline; text-decoration-color: var(--pencil); }
+      a.item-title .ext { width: .8em; height: .8em; color: var(--pencil); align-self: center; }
+      .item-dates { font-family: var(--sans); font-size: .76rem; color: var(--ink-3); white-space: nowrap; }
+      .item-role { font-style: italic; color: var(--graphite); font-size: .95rem; margin-top: .15rem; }
+      .item-desc { color: var(--ink-2); font-size: 1rem; margin-top: .55rem; }
+
+      /* destaque open-source */
+      .callout {
+        margin-top: 1.6rem;
+        padding: 1.3rem 1.4rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .callout .tag { font-family: var(--sans); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--pencil); }
+      .callout h3 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; margin: .3rem 0 .35rem; }
+      .callout p { font-size: .96rem; color: var(--ink-2); max-width: none; }
+
+      /* publicações (citações) */
+      .cite { font-size: .98rem; line-height: 1.55; color: var(--ink-2); padding-left: 1.5rem; text-indent: -1.5rem; }
+      .cite .t { color: var(--ink); font-style: italic; }
+      .cite .v { color: var(--pencil); }
+      .cite a { font-family: var(--sans); font-size: .8rem; }
+
+      footer {
+        margin-top: 4.5rem; padding-top: 1.3rem; border-top: 1px solid var(--line);
+        font-family: var(--sans); font-size: .78rem; color: var(--ink-3); text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="aurora"></div>
+    <div class="page">
+      <header>
+        <div class="avatar-scene">
+          <div class="avatar-coin">
+            <img class="avatar-face avatar-front" alt="Avatar de Gabriel Marinho" src="avatar.png" />
+            <img class="avatar-face avatar-back" alt="" src="avatar.png" />
+          </div>
+        </div>
+        <h1>Gabriel Marinho</h1>
+        <p class="role" id="role">Cientista da Computação · Machine Learning</p>
+
+        <div class="lang-switch glass">
+          <button type="button" data-lang="pt">PT</button>
+          <span>/</span>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+
+        <div class="contact">
+          <a class="glass" href="mailto:gabrielmarinho910@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+            <span>email</span>
+          </a>
+          <a class="glass" href="https://github.com/gmarinho2" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.46-2.3 1.2-3.1-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.18a11 11 0 0 1 5.82 0c2.22-1.5 3.2-1.18 3.2-1.18.63 1.6.24 2.78.12 3.08.75.8 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.79 1.06.79 2.14v3.17c0 .31.2.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            <span>github</span>
+          </a>
+          <a class="glass" href="https://linkedin.com/in/gmarinho2" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0Z"/></svg>
+            <span>linkedin</span>
+          </a>
+        </div>
+      </header>
+
+      <p class="about" id="about">
+        Cientista da Computação pela <span class="hl">UFRRJ</span>. Trabalho com
+        <span class="hl">inferência de LLMs</span>, machine learning e ciência de dados.
+      </p>
+
+      <!-- DESTAQUE OPEN SOURCE -->
+      <div class="callout">
+        <span class="tag" id="co-tag">open source · destaque</span>
+        <h3 id="co-h3">vllm-spyre @ IBM Research</h3>
+        <p id="co-p">Ajudei a construir o <a class="hl" href="https://github.com/torch-spyre/sendnn-inference" target="_blank" rel="noreferrer">vllm-spyre</a>, plugin open source que faz o
+        <b>vLLM</b> rodar no chip <b>Spyre</b> da IBM, um acelerador de IA mais eficiente em energia.</p>
+      </div>
+
+      <!-- EXPERIÊNCIA -->
+      <section>
+        <div class="sec-head"><h2 id="sec-exp">Experiência</h2><span class="n">01</span></div>
+
+        <div class="item">
+          <div class="item-head">
+            <a class="item-title" href="https://praialivre.com" target="_blank" rel="noreferrer">PraiaLivre
+              <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <span class="item-dates" id="pl-dates">Fev 2026 – atual</span>
+          </div>
+          <p class="item-role" id="pl-role">Cofundador e Engenheiro de Machine Learning · Rio de Janeiro</p>
+          <p class="item-desc" id="pl-desc">Construí um sistema de visão computacional para detecção de multidões nas praias do
+            Rio de Janeiro. Atualmente estou aprimorando o sistema para adicionar previsão de fluxo de pessoas com machine learning.</p>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <a class="item-title" href="https://www.miia.tech" target="_blank" rel="noreferrer">MIIA
+              <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <span class="item-dates" id="miia-dates">Jan 2026 – atual</span>
+          </div>
+          <p class="item-role" id="miia-role">Engenheiro de IA · Rio de Janeiro</p>
+          <p class="item-desc" id="miia-desc">Crio agentes de IA em nuvem para a edTech MIIA. Construo soluções de IA personalizadas
+            para empresas de educação, com foco em tutores virtuais e correção automática. Meu trabalho é focado em eval,
+            harness e qualidade.</p>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <a class="item-title" href="https://www.surfconnect.com.br/ai-reels" target="_blank" rel="noreferrer">Netuno AI
+              <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <span class="item-dates" id="net-dates">Fev – Mar 2026</span>
+          </div>
+          <p class="item-role" id="net-role">Engenheiro de Machine Learning · contrato · Rio de Janeiro</p>
+          <p class="item-desc" id="net-desc">Desenvolvi a inteligência artificial de rastreio de surfistas em vídeos ao vivo
+            do sistema Netuno AI.</p>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <span class="item-title">IBM Research</span>
+            <span class="item-dates" id="ibm-dates">Dez 2024 – Jan 2026</span>
+          </div>
+          <p class="item-role" id="ibm-role">Estagiário de Engenharia de Software · Rio de Janeiro</p>
+          <p class="item-desc" id="ibm-desc">Fui membro do time de inferência do <span class="hl">watsonX</span>, onde contribuí para o
+            vLLM e vllm-spyre (ver destaque acima). Me aprofundei em inferência otimizada de LLMs:
+            paged attention, KV cache, continuous batching, speculative decoding.</p>
+        </div>
+      </section>
+
+      <!-- FORMAÇÃO -->
+      <section>
+        <div class="sec-head"><h2 id="sec-edu">Formação</h2><span class="n">02</span></div>
+        <div class="item">
+          <div class="item-head">
+            <span class="item-title" id="edu-title">Bacharelado em Ciência da Computação</span>
+            <span class="item-dates" id="edu-dates">2022 – 2025</span>
+          </div>
+          <p class="item-role" id="edu-role">Universidade Federal Rural do Rio de Janeiro (UFRRJ) · ênfase em IA</p>
+        </div>
+      </section>
+
+      <!-- PESQUISA -->
+      <section>
+        <div class="sec-head"><h2 id="sec-res">Pesquisa</h2><span class="n">03</span></div>
+        <div class="item">
+          <p class="cite" id="cite-tcc">
+            <span class="t">Benchmark de RAG para Notícias Esportivas.</span>
+            Marinho, G.; Oliveira Junior, S. Monografia (TCC), <span class="v">UFRRJ</span>, 2025.
+            <a href="https://filipe.braida.com.br/monografias/braida_gabriel_sylvino.pdf" target="_blank" rel="noreferrer">[PDF]</a>
+          </p>
+        </div>
+        <div class="item">
+          <p class="cite" id="cite-erad">
+            <span class="t">Arquiteturas Paralelas e a Simulação dos N-corpos: Uma Análise.</span>
+            Marinho, G.; Menduiña, L. <span class="v">ERAD-RJ</span>, 2024. Pesquisa em <span class="hl">HPC / CUDA</span>,
+            apresentada na sessão de pós-graduação.
+            <a href="https://github.com/gmarinho2/n-body-parallel" target="_blank" rel="noreferrer">[código]</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- PROJETOS -->
+      <section>
+        <div class="sec-head"><h2 id="sec-proj">Projetos</h2><span class="n">04</span></div>
+        <div class="item">
+          <div class="item-head">
+            <a class="item-title" id="galm-title" href="https://github.com/gmarinho2/compilador-galm" target="_blank" rel="noreferrer">Compilador GALM
+              <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <span class="item-dates">C++ · Yacc</span>
+          </div>
+          <p class="item-desc" id="galm-desc">Compilador ascendente (bottom-up) da linguagem GALM, escrito do zero: análise
+            léxica, sintática e geração de código.</p>
+        </div>
+      </section>
+
+      <footer id="footer">Gabriel Marinho · Rio de Janeiro</footer>
+    </div>
+
+    <script>
+      // Meia-risca (–) em intervalos de data; sem travessão (—) na prosa.
+      var EXT = '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+
+      var i18n = {
+        pt: {
+          role: "Cientista da Computação · Machine Learning",
+          about: 'Cientista da Computação pela <span class="hl">UFRRJ</span>. Trabalho com <span class="hl">inferência de LLMs</span>, machine learning e ciência de dados.',
+          "co-tag": "open source · destaque",
+          "co-h3": "vllm-spyre @ IBM Research",
+          "co-p": 'Ajudei a construir o <a class="hl" href="https://github.com/torch-spyre/sendnn-inference" target="_blank" rel="noreferrer">vllm-spyre</a>, plugin open source que faz o <b>vLLM</b> rodar no chip <b>Spyre</b> da IBM, um acelerador de IA mais eficiente em energia.',
+          "sec-exp": "Experiência",
+          "sec-res": "Pesquisa",
+          "sec-proj": "Projetos",
+          "sec-edu": "Formação",
+          "pl-dates": "Fev 2026 – atual",
+          "pl-role": "Cofundador e Engenheiro de Machine Learning · Rio de Janeiro",
+          "pl-desc": "Construí um sistema de visão computacional para detecção de multidões nas praias do Rio de Janeiro. Atualmente estou aprimorando o sistema para adicionar previsão de fluxo de pessoas com machine learning.",
+          "miia-dates": "Jan 2026 – atual",
+          "miia-role": "Engenheiro de IA · Rio de Janeiro",
+          "miia-desc": 'Crio agentes de IA em nuvem para a edTech MIIA. Construo soluções de IA personalizadas para empresas de educação, com foco em tutores virtuais e correção automática. Meu trabalho é focado em eval, harness e qualidade.',
+          "net-dates": "Fev – Mar 2026",
+          "net-role": "Engenheiro de Machine Learning · contrato · Rio de Janeiro",
+          "net-desc": "Desenvolvi a inteligência artificial de rastreio de surfistas em vídeos ao vivo do sistema Netuno AI.",
+          "ibm-dates": "Dez 2024 – Jan 2026",
+          "ibm-role": "Estagiário de Engenharia de Software · Rio de Janeiro",
+          "ibm-desc": 'Fui membro do time de inferência do <span class="hl">watsonX</span>, onde contribuí para o vLLM e vllm-spyre (ver destaque acima). Me aprofundei em inferência otimizada de LLMs: paged attention, KV cache, continuous batching, speculative decoding.',
+          "cite-tcc": '<span class="t">Benchmark de RAG para Notícias Esportivas.</span> Marinho, G.; Oliveira Junior, S. Monografia (TCC), <span class="v">UFRRJ</span>, 2025. <a href="https://filipe.braida.com.br/monografias/braida_gabriel_sylvino.pdf" target="_blank" rel="noreferrer">[PDF]</a>',
+          "cite-erad": '<span class="t">Arquiteturas Paralelas e a Simulação dos N-corpos: Uma Análise.</span> Marinho, G.; Menduiña, L. <span class="v">ERAD-RJ</span>, 2024. Pesquisa em <span class="hl">HPC / CUDA</span>, apresentada na sessão de pós-graduação. <a href="https://github.com/gmarinho2/n-body-parallel" target="_blank" rel="noreferrer">[código]</a>',
+          "galm-title": "Compilador GALM " + EXT,
+          "galm-desc": "Compilador ascendente (bottom-up) da linguagem GALM, escrito do zero: análise léxica, sintática e geração de código.",
+          "edu-title": "Bacharelado em Ciência da Computação",
+          "edu-dates": "2022 – 2025",
+          "edu-role": "Universidade Federal Rural do Rio de Janeiro (UFRRJ) · ênfase em IA",
+          footer: "Gabriel Marinho · Rio de Janeiro"
+        },
+        en: {
+          role: "Computer Scientist · Machine Learning",
+          about: 'Computer Scientist from <span class="hl">UFRRJ</span>. I work on <span class="hl">LLM inference</span>, machine learning and data science.',
+          "co-tag": "open source · highlight",
+          "co-h3": "vllm-spyre @ IBM Research",
+          "co-p": 'I helped build <a class="hl" href="https://github.com/torch-spyre/sendnn-inference" target="_blank" rel="noreferrer">vllm-spyre</a>, an open-source plugin that runs <b>vLLM</b> on IBM\'s <b>Spyre</b> chip, a more energy-efficient AI accelerator.',
+          "sec-exp": "Experience",
+          "sec-res": "Research",
+          "sec-proj": "Projects",
+          "sec-edu": "Education",
+          "pl-dates": "Feb 2026 – present",
+          "pl-role": "Co-Founder and Machine Learning Engineer · Rio de Janeiro",
+          "pl-desc": "I built a computer vision system for crowd detection on Rio de Janeiro's beaches. I'm currently improving it to add people-flow forecasting with machine learning.",
+          "miia-dates": "Jan 2026 – present",
+          "miia-role": "AI Engineer · Rio de Janeiro",
+          "miia-desc": 'I build cloud AI agents for the edtech MIIA. I create custom AI solutions for education companies, focused on virtual tutors and automated grading. My work centers on eval, harness and quality.',
+          "net-dates": "Feb – Mar 2026",
+          "net-role": "Machine Learning Engineer · contract · Rio de Janeiro",
+          "net-desc": "I developed the AI for tracking surfers in live video for the Netuno AI system.",
+          "ibm-dates": "Dec 2024 – Jan 2026",
+          "ibm-role": "Software Engineering Intern · Rio de Janeiro",
+          "ibm-desc": 'I was a member of the <span class="hl">watsonX</span> inference team, where I contributed to vLLM and vllm-spyre (see highlight above). I went deep on optimized LLM inference: paged attention, KV cache, continuous batching, speculative decoding.',
+          "cite-tcc": '<span class="t">A RAG Benchmark for Sports News.</span> Marinho, G.; Oliveira Junior, S. Undergraduate thesis, <span class="v">UFRRJ</span>, 2025. <a href="https://filipe.braida.com.br/monografias/braida_gabriel_sylvino.pdf" target="_blank" rel="noreferrer">[PDF]</a>',
+          "cite-erad": '<span class="t">Parallel Architectures and the N-body Simulation.</span> Marinho, G.; Menduiña, L. <span class="v">ERAD-RJ</span>, 2024. Research on <span class="hl">HPC / CUDA</span>, presented in the graduate session. <a href="https://github.com/gmarinho2/n-body-parallel" target="_blank" rel="noreferrer">[code]</a>',
+          "galm-title": "GALM Compiler " + EXT,
+          "galm-desc": "Bottom-up compiler for the GALM language, written from scratch: lexical and syntactic analysis and code generation.",
+          "edu-title": "B.Sc. in Computer Science",
+          "edu-dates": "2022 – 2025",
+          "edu-role": "Universidade Federal Rural do Rio de Janeiro (UFRRJ) · AI focus",
+          footer: "Gabriel Marinho · Rio de Janeiro"
+        }
+      };
+
+      // Avatar: moeda parada; cada clique dá um giro e cai no outro lado.
+      // Verso = segunda foto (troque o src de .avatar-back quando decidir).
+      var coin = document.querySelector(".avatar-coin");
+      var coinAngle = 0;
+      if (coin) {
+        coin.addEventListener("click", function () {
+          coinAngle += 540; // 1,5 volta: gira de lado e assenta no lado oposto
+          coin.style.transform = "rotateY(" + coinAngle + "deg)";
+        });
+      }
+
+      var langButtons = document.querySelectorAll(".lang-switch button");
+
+      function render(lang) {
+        var dict = i18n[lang];
+        for (var id in dict) {
+          var el = document.getElementById(id);
+          if (el) el.innerHTML = dict[id];
+        }
+        document.documentElement.lang = (lang === "en") ? "en" : "pt-BR";
+        langButtons.forEach(function (b) {
+          b.classList.toggle("active", b.dataset.lang === lang);
+        });
+        try { localStorage.setItem("lang", lang); } catch (e) {}
+      }
+
+      langButtons.forEach(function (b) {
+        b.addEventListener("click", function () { render(b.dataset.lang); });
+      });
+
+      var saved;
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      var browserEn = (navigator.language || "").toLowerCase().indexOf("en") === 0;
+      render(saved || (browserEn ? "en" : "pt"));
+    </script>
+  </body>
+</html>
